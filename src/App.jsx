@@ -22,6 +22,11 @@ function App() {
   const [pickedCategory, setPickedCategory] = useState("");
   const [letters, setLetters] = useState([]);
 
+  const [guessedLetters, setGuessedLetters] = useState([]);
+  const [wongLetters, setWrongLetters] = useState([]);
+  const [guesses, setGuesses] = useState([]);
+  const [score, setScore] = useState(0);
+
   const pickWordAndCategory = () => {
     const categories = Object.keys(words);
     const category =
@@ -35,13 +40,13 @@ function App() {
 
   const startGame = () => {
     const { word, category } = pickWordAndCategory();
-    
+
     let wordLetters = word.toLowerCase().split("");
 
     setPickedWord(word);
     setPickedCategory(category);
     setLetters(wordLetters);
-    
+
     setGameStage(stages[1].name);
   };
 
@@ -56,7 +61,18 @@ function App() {
   return (
     <div className="App">
       {gameStage === "start" && <StartScreen startGame={startGame} />}
-      {gameStage === "game" && <Game verifyLetter={verifyLetter} />}
+      {gameStage === "game" && (
+        <Game
+          verifyLetter={verifyLetter}
+          pickedWord={pickedWord}
+          pickedCategory={pickedCategory}
+          letters={letters}
+          guessedLetters={guessedLetters}
+          wongLetters={wongLetters}
+          guesses={guesses}
+          score={score}
+        />
+      )}
       {gameStage === "end" && <GameOver retry={retry} />}
     </div>
   );
