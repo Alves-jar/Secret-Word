@@ -7,7 +7,7 @@ const Game = ({
   pickedCategory,
   letters,
   guessedLetters,
-  wongLetters,
+  wrongLetters,
   guesses,
   score,
 }) => {
@@ -62,8 +62,8 @@ const Game = ({
       </div>
       <div className="wrongLettersContainer">
         <p>Letras já utilizadas</p>
-        {wongLetters.map((letter, i) => (
-          <span key={i}>{letter}</span>
+        {wrongLetters.map((letter, i) => (
+          <span key={i}>{letter}, </span>
         ))}
       </div>
     </div>
